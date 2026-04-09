@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafariFlix — Watch Kenyan Movies</title>
+  <meta name="description" content="Stream and download the best Kenyan movies — Local, Swahili, Kikuyu, Luo and more." />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>" />
+</head>
+<body>
+
+<!-- Kenya gradient watermark -->
+<div class="kenya-bg"></div>
+
+<!-- ── NAVBAR ── -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="safari">Safari</span><span class="flix">Flix</span>
+      <span class="flag-dot"></span>
+    </a>
+
+    <div class="nav-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search movies, genres…" aria-label="Search" />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="search.html?cat=local">Local</a></li>
+      <li><a href="search.html?cat=swahili">Swahili</a></li>
+      <li><a href="search.html?cat=all">Browse All</a></li>
+      <li><a href="upload.html">Upload</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <!-- Rendered by JS -->
+    </div>
+
+    <button class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a>
+  <a href="search.html?cat=local">🎬 Local Movies</a>
+  <a href="search.html?cat=swahili">🎭 Swahili Movies</a>
+  <a href="search.html?cat=kikuyu">🎪 Kikuyu Movies</a>
+  <a href="search.html?cat=luo">🎵 Luo Movies</a>
+  <a href="search.html?cat=all">📽 All Movies</a>
+  <a href="upload.html">⬆ Upload Movie</a>
+  <a href="profile.html">👤 My Profile</a>
+</div>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-placeholder"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-watermark">🛡</div>
+
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Featured Film
+    </div>
+    <h1>Nairobi <em>Nights</em></h1>
+    <div class="hero-meta">
+      <span class="rating">★★★★½</span>
+      <span class="sep">|</span>
+      <span>2024</span>
+      <span class="sep">|</span>
+      <span>Drama · Thriller</span>
+      <span class="sep">|</span>
+      <span>1h 52m</span>
+    </div>
+    <p>A gripping story set in the heart of Nairobi — where ambition, loyalty, and survival collide in the city that never sleeps.</p>
+    <div class="hero-actions">
+      <a href="movie.html?id=1" class="btn btn-primary btn-lg">▶ Watch Now</a>
+      <a href="movie.html?id=1" class="btn btn-ghost btn-lg">ℹ More Info</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN CONTENT ── -->
+<main>
+  <div class="container">
+
+    <!-- Category Pills -->
+    <div style="padding-top: 40px">
+      <div class="categories">
+        <button class="cat-pill active" data-cat="all">All Movies</button>
+        <button class="cat-pill" data-cat="local">Local Movies</button>
+        <button class="cat-pill" data-cat="swahili">Swahili</button>
+        <button class="cat-pill" data-cat="kikuyu">Kikuyu</button>
+        <button class="cat-pill" data-cat="luo">Luo</button>
+        <button class="cat-pill" data-cat="drama">Drama</button>
+        <button class="cat-pill" data-cat="comedy">Comedy</button>
+        <button class="cat-pill" data-cat="action">Action</button>
+        <button class="cat-pill" data-cat="romance">Romance</button>
+      </div>
+    </div>
+
+    <!-- Trending Now -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Trending Now</h2>
+        <a href="search.html?sort=trending" class="section-link">See all →</a>
+      </div>
+      <div class="scroll-row">
+
+        <div class="movie-card" data-category="local" onclick="location.href='movie.html?id=1'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🎬</div>
+            <span class="movie-badge">HOT</span>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Nairobi Nights</div>
+            <div class="movie-meta">
+              <span>Drama · 2024</span>
+              <span class="movie-rating">★ 4.5</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="swahili" onclick="location.href='movie.html?id=2'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🌅</div>
+            <span class="movie-badge green">NEW</span>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Pwani Ya Damu</div>
+            <div class="movie-meta">
+              <span>Thriller · 2024</span>
+              <span class="movie-rating">★ 4.2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="kikuyu" onclick="location.href='movie.html?id=3'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🏔</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Kirinyaga</div>
+            <div class="movie-meta">
+              <span>Adventure · 2023</span>
+              <span class="movie-rating">★ 4.7</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="luo" onclick="location.href='movie.html?id=4'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🌊</div>
+            <span class="movie-badge">TOP</span>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Nam Lolwe</div>
+            <div class="movie-meta">
+              <span>Romance · 2024</span>
+              <span class="movie-rating">★ 4.3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="local" onclick="location.href='movie.html?id=5'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🦁</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Simba wa Mara</div>
+            <div class="movie-meta">
+              <span>Action · 2023</span>
+              <span class="movie-rating">★ 4.0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="swahili" onclick="location.href='movie.html?id=6'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🌙</div>
+            <span class="movie-badge green">NEW</span>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Usiku wa Mwisho</div>
+            <div class="movie-meta">
+              <span>Horror · 2024</span>
+              <span class="movie-rating">★ 3.9</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Featured Banner -->
+    <div class="featured-banner" onclick="location.href='search.html?cat=local'">
+      <div class="banner-bg"></div>
+      <div class="banner-content">
+        <div class="hero-badge" style="margin-bottom:10px">
+          <span class="dot"></span>Kenyan Originals
+        </div>
+        <h2>Local Movies</h2>
+        <p style="color:rgba(232,232,232,0.7);max-width:440px;margin-bottom:16px">
+          Discover the best homegrown Kenyan films — authentic stories from your backyard.
+        </p>
+        <span class="btn btn-primary">Browse Collection →</span>
+      </div>
+    </div>
+
+    <!-- New Releases -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">New Releases</h2>
+        <a href="search.html?sort=newest" class="section-link">See all →</a>
+      </div>
+      <div class="movie-grid">
+
+        <div class="movie-card" data-category="local" onclick="location.href='movie.html?id=7'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🏙</div>
+            <span class="movie-badge green">NEW</span>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Kibera Stories</div>
+            <div class="movie-meta"><span>Drama · 2024</span><span class="movie-rating">★ 4.1</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="comedy" onclick="location.href='movie.html?id=8'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">😂</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Matatu Madness</div>
+            <div class="movie-meta"><span>Comedy · 2024</span><span class="movie-rating">★ 4.4</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="swahili" onclick="location.href='movie.html?id=9'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">⚔️</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Vita vya Mji</div>
+            <div class="movie-meta"><span>Action · 2024</span><span class="movie-rating">★ 3.8</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="romance" onclick="location.href='movie.html?id=10'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">💚</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Upendo wa Kweli</div>
+            <div class="movie-meta"><span>Romance · 2024</span><span class="movie-rating">★ 4.6</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="kikuyu" onclick="location.href='movie.html?id=11'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🌿</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Mugumo</div>
+            <div class="movie-meta"><span>Drama · 2023</span><span class="movie-rating">★ 4.3</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="luo" onclick="location.href='movie.html?id=12'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🥁</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Dholuo Dreams</div>
+            <div class="movie-meta"><span>Musical · 2024</span><span class="movie-rating">★ 4.5</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="action" onclick="location.href='movie.html?id=13'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🔥</div>
+            <span class="movie-badge">HOT</span>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Mombasa Heat</div>
+            <div class="movie-meta"><span>Action · 2024</span><span class="movie-rating">★ 4.0</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="drama" onclick="location.href='movie.html?id=14'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🎭</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Mama Kenya</div>
+            <div class="movie-meta"><span>Drama · 2023</span><span class="movie-rating">★ 4.8</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Top Rated -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Top Rated</h2>
+        <a href="search.html?sort=rating" class="section-link">See all →</a>
+      </div>
+      <div class="scroll-row">
+
+        <div class="movie-card" data-category="local" onclick="location.href='movie.html?id=15'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">👑</div>
+            <span class="movie-badge green">★ 4.9</span>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">The Mau Mau</div>
+            <div class="movie-meta"><span>Historical · 2022</span><span class="movie-rating">★ 4.9</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="swahili" onclick="location.href='movie.html?id=16'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🌺</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Zanzibar Roses</div>
+            <div class="movie-meta"><span>Romance · 2023</span><span class="movie-rating">★ 4.7</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="drama" onclick="location.href='movie.html?id=17'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🌍</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-invoke">▶</div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Uhuru Boulevard</div>
+            <div class="movie-meta"><span>Drama · 2023</span><span class="movie-rating">★ 4.6</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="comedy" onclick="location.href='movie.html?id=18'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🍺</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Kariokor Boys</div>
+            <div class="movie-meta"><span>Comedy · 2022</span><span class="movie-rating">★ 4.5</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="kikuyu" onclick="location.href='movie.html?id=19'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🌄</div>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Gikuyu Roots</div>
+            <div class="movie-meta"><span>Historical · 2022</span><span class="movie-rating">★ 4.4</span></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- User Uploads -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title">Community Uploads</h2>
+        <a href="search.html?sort=community" class="section-link">See all →</a>
+      </div>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Films uploaded by the SafariFlix community</p>
+      <div class="scroll-row">
+
+        <div class="movie-card" data-category="local" onclick="location.href='movie.html?id=20'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">📱</div>
+            <span class="movie-badge">UGC</span>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Slum Legends</div>
+            <div class="movie-meta"><span>by @wanjiku_films</span><span class="movie-rating">★ 4.1</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="comedy" onclick="location.href='movie.html?id=21'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🎥</div>
+            <span class="movie-badge">UGC</span>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Nairobi Hustle</div>
+            <div class="movie-meta"><span>by @kevo254</span><span class="movie-rating">★ 3.9</span></div>
+          </div>
+        </div>
+
+        <div class="movie-card" data-category="drama" onclick="location.href='movie.html?id=22'">
+          <div class="movie-poster">
+            <div class="movie-poster-placeholder">🏡</div>
+            <span class="movie-badge">UGC</span>
+            <div class="movie-overlay"></div>
+            <div class="play-btn-overlay">▶</div>
+          </div>
+          <div class="movie-info">
+            <div class="movie-title">Shags Life</div>
+            <div class="movie-meta"><span>by @mzee_productions</span><span class="movie-rating">★ 4.3</span></div>
+          </div>
+        </div>
+
+      </div>
+      <div style="margin-top:24px;text-align:center">
+        <a href="upload.html" class="btn btn-outline">⬆ Upload Your Movie</a>
+      </div>
+    </section>
+
+  </div><!-- /container -->
+</main>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+  <div class="kenya-flag-strip"></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="safari">Safari</span><span class="flix">Flix</span>
+        </div>
+        <p>The home of Kenyan cinema. Stream, download, and share authentic African stories.</p>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <a href="#" class="btn btn-ghost btn-sm">𝕏</a>
+          <a href="#" class="btn btn-ghost btn-sm">f</a>
+          <a href="#" class="btn btn-ghost btn-sm">▶</a>
+          <a href="#" class="btn btn-ghost btn-sm">📷</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Browse</h4>
+        <ul>
+          <li><a href="search.html?cat=local">Local Movies</a></li>
+          <li><a href="search.html?cat=swahili">Swahili Movies</a></li>
+          <li><a href="search.html?cat=kikuyu">Kikuyu Movies</a></li>
+          <li><a href="search.html?cat=luo">Luo Movies</a></li>
+          <li><a href="search.html?cat=all">All Movies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="profile.html">My Profile</a></li>
+          <li><a href="upload.html">Upload Movie</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Use</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 SafariFlix. Made with ❤ in Kenya 🇰🇪</p>
+      <p>Streaming authentic African stories since 2024.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

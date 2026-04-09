@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — SafariFlix</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="kenya-bg"></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="safari">Safari</span><span class="flix">Flix</span><span class="flag-dot"></span></a>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-outline btn-sm">Sign In</a>
+    </div>
+  </div>
+</nav>
+
+<div style="position:fixed;top:var(--nav-h);left:0;right:0;height:3px;background:linear-gradient(to right,#000,#cc0000,#fff,#008000,#fff,#cc0000,#000);z-index:999"></div>
+
+<div class="auth-container">
+  <div style="width:100%;max-width:440px">
+
+    <div style="text-align:center;margin-bottom:32px">
+      <div class="logo" style="justify-content:center;font-size:36px;margin-bottom:8px">
+        <span class="safari">Safari</span><span class="flix">Flix</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px">Join Kenya's #1 movie platform 🇰🇪</p>
+    </div>
+
+    <div class="auth-card">
+      <h2>Create Account</h2>
+      <p class="subtitle">It's free — start watching in seconds</p>
+
+      <form id="registerForm">
+        <div class="form-group">
+          <label class="form-label" for="regUsername">Username</label>
+          <input class="form-input" type="text" id="regUsername" placeholder="e.g. wanjiru_films" required autocomplete="username" />
+          <p style="font-size:12px;color:var(--muted);margin-top:5px">Letters, numbers, underscores only</p>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email Address</label>
+          <input class="form-input" type="email" id="regEmail" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-group" style="position:relative">
+          <label class="form-label" for="regPassword">Password</label>
+          <input class="form-input" type="password" id="regPassword" placeholder="At least 8 characters" required autocomplete="new-password" minlength="8" />
+        </div>
+        <div class="form-group" style="position:relative">
+          <label class="form-label" for="regConfirm">Confirm Password</label>
+          <input class="form-input" type="password" id="regConfirm" placeholder="Repeat your password" required autocomplete="new-password" />
+        </div>
+
+        <!-- Password strength -->
+        <div style="margin-bottom:20px">
+          <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+            <span style="font-size:12px;color:var(--muted)">Password strength</span>
+            <span style="font-size:12px;color:var(--muted)" id="strengthLabel">—</span>
+          </div>
+          <div style="height:4px;background:var(--border);border-radius:2px;overflow:hidden">
+            <div id="strengthBar" style="height:100%;width:0%;background:var(--red);border-radius:2px;transition:all 0.3s ease"></div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:20px">
+          <label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer">
+            <input type="checkbox" id="termsCheck" required style="margin-top:3px;accent-color:var(--green);width:16px;height:16px" />
+            <span style="font-size:13px;color:var(--muted)">
+              I agree to SafariFlix's <a href="#" style="color:var(--green)">Terms of Service</a> and <a href="#" style="color:var(--green)">Privacy Policy</a>
+            </span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px">Create Account</button>
+      </form>
+
+      <div class="auth-divider">or sign up with</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button class="btn btn-outline" style="justify-content:center"><span>G</span> Google</button>
+        <button class="btn btn-outline" style="justify-content:center"><span>f</span> Facebook</button>
+      </div>
+
+      <p class="auth-footer">
+        Already have an account? <a href="login.html">Sign in</a>
+      </p>
+    </div>
+
+    <div style="display:flex;gap:20px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+      <span style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px">🔒 Secure & Private</span>
+      <span style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px">🎬 Upload Your Movies</span>
+      <span style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px">✨ Free Forever</span>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  // Password strength meter
+  document.getElementById('regPassword')?.addEventListener('input', function() {
+    const v = this.value;
+    const bar = document.getElementById('strengthBar');
+    const lbl = document.getElementById('strengthLabel');
+    let score = 0;
+    if (v.length >= 8) score++;
+    if (/[A-Z]/.test(v)) score++;
+    if (/[0-9]/.test(v)) score++;
+    if (/[^A-Za-z0-9]/.test(v)) score++;
+    const map = [
+      { w: '0%',   c: 'var(--border)', l: '—' },
+      { w: '25%',  c: 'var(--red)',    l: 'Weak' },
+      { w: '50%',  c: '#ff6600',       l: 'Fair' },
+      { w: '75%',  c: '#ffcc00',       l: 'Good' },
+      { w: '100%', c: 'var(--green)',  l: 'Strong' },
+    ];
+    const s = map[score] || map[0];
+    bar.style.width = s.w;
+    bar.style.background = s.c;
+    lbl.textContent = s.l;
+    lbl.style.color = s.c;
+  });
+
+  if (Auth.isLoggedIn()) window.location.href = 'index.html';
+</script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie — SafariFlix</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="kenya-bg"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="safari">Safari</span><span class="flix">Flix</span><span class="flag-dot"></span></a>
+    <div class="nav-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search movies…" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html?cat=local">Local</a></li>
+      <li><a href="search.html?cat=swahili">Swahili</a></li>
+      <li><a href="search.html?cat=all">Browse All</a></li>
+      <li><a href="upload.html">Upload</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a>
+  <a href="search.html?cat=all">📽 All Movies</a>
+  <a href="upload.html">⬆ Upload</a>
+  <a href="profile.html">👤 Profile</a>
+</div>
+
+<!-- MOVIE HERO -->
+<div class="movie-page-hero">
+  <div class="hero-placeholder" style="background:linear-gradient(135deg,#001500,#000800,#0f0000)"></div>
+  <div class="hero-bg"></div>
+  <div class="container" style="position:relative;z-index:3;padding-bottom:40px">
+    <nav style="font-size:13px;color:var(--muted);margin-bottom:16px">
+      <a href="index.html" style="color:var(--muted);transition:var(--transition)">Home</a>
+      <span style="margin:0 8px;color:var(--border)">›</span>
+      <a href="search.html?cat=local" style="color:var(--muted)">Local Movies</a>
+      <span style="margin:0 8px;color:var(--border)">›</span>
+      <span style="color:var(--text)">Nairobi Nights</span>
+    </nav>
+    <h1 style="font-family:var(--font-display);font-size:clamp(36px,6vw,72px);color:white;margin-bottom:8px">Nairobi Nights</h1>
+    <div class="hero-meta">
+      <span class="rating">★★★★½ &nbsp;4.5/5</span>
+      <span class="sep">|</span>
+      <span>2024</span>
+      <span class="sep">|</span>
+      <span>Drama · Thriller</span>
+      <span class="sep">|</span>
+      <span>1h 52m</span>
+      <span class="sep">|</span>
+      <span style="color:var(--green)">Swahili / English</span>
+    </div>
+  </div>
+</div>
+
+<!-- MOVIE DETAILS -->
+<div class="movie-details-section">
+  <div class="container">
+    <div class="movie-details-grid">
+
+      <!-- Poster -->
+      <div>
+        <div class="movie-poster-large">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#001800,#000,#100000);display:flex;align-items:center;justify-content:center;font-size:80px;aspect-ratio:2/3">🎬</div>
+        </div>
+        <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="Modal.open('trailerModal')">▶ Watch Trailer</button>
+          <button class="btn btn-danger download-btn" style="width:100%;justify-content:center" data-movie-id="1">⬇ Download</button>
+          <button class="btn btn-outline" style="width:100%;justify-content:center" id="watchlistBtn">+ Watchlist</button>
+          <button class="btn btn-ghost" style="width:100%;justify-content:center">⬆ Share</button>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div>
+        <div class="tags">
+          <span class="tag green">Local Movie</span>
+          <span class="tag">Drama</span>
+          <span class="tag">Thriller</span>
+          <span class="tag">Nairobi</span>
+          <span class="tag">Swahili</span>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat"><div class="num">4.5</div><div class="lbl">Rating</div></div>
+          <div class="stat"><div class="num">1.2K</div><div class="lbl">Reviews</div></div>
+          <div class="stat"><div class="num">8.4K</div><div class="lbl">Views</div></div>
+          <div class="stat"><div class="num">2.1K</div><div class="lbl">Downloads</div></div>
+        </div>
+
+        <p style="font-size:15px;line-height:1.8;color:rgba(232,232,232,0.85);margin-bottom:24px">
+          A gripping story set in the heart of Nairobi where ambition, loyalty, and survival collide in the city that never sleeps. When young journalist Amina uncovers a corruption scandal reaching the highest levels of government, she must choose between her career, her safety, and the truth. A landmark Kenyan thriller that captures the raw energy of East Africa's most vibrant city.
+        </p>
+
+        <div class="divider"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px">
+          <div>
+            <div class="form-label" style="margin-bottom:4px">Director</div>
+            <div style="font-family:var(--font-ui);font-weight:600">James Mwangi</div>
+          </div>
+          <div>
+            <div class="form-label" style="margin-bottom:4px">Year</div>
+            <div style="font-family:var(--font-ui);font-weight:600">2024</div>
+          </div>
+          <div>
+            <div class="form-label" style="margin-bottom:4px">Language</div>
+            <div style="font-family:var(--font-ui);font-weight:600">Swahili / English</div>
+          </div>
+          <div>
+            <div class="form-label" style="margin-bottom:4px">Duration</div>
+            <div style="font-family:var(--font-ui);font-weight:600">1h 52m</div>
+          </div>
+          <div>
+            <div class="form-label" style="margin-bottom:4px">Category</div>
+            <div style="font-family:var(--font-ui);font-weight:600">Local Movies</div>
+          </div>
+          <div>
+            <div class="form-label" style="margin-bottom:4px">Uploaded by</div>
+            <a href="profile.html" style="font-family:var(--font-ui);font-weight:600;color:var(--green)">@jmwangi</a>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Uploader card -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;align-items:center;gap:16px">
+          <div class="avatar" style="width:52px;height:52px;font-size:20px">J</div>
+          <div style="flex:1">
+            <div style="font-family:var(--font-ui);font-weight:700;font-size:16px">James Mwangi</div>
+            <div style="font-size:13px;color:var(--muted)">@jmwangi · 24 uploads · 3.2K followers</div>
+          </div>
+          <button class="btn btn-outline btn-sm follow-btn" data-user-id="1" data-following="false">Follow</button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- VIDEO PLAYER -->
+    <div class="mt-8">
+      <h3 class="section-title" style="margin-bottom:20px">Watch Trailer</h3>
+      <div class="video-container" id="videoPlayer">
+        <!-- Loaded by JS from URL param ?yt=VIDEO_ID, else show placeholder -->
+        <div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#050505;cursor:pointer;gap:16px" onclick="Modal.open('trailerModal')">
+          <div style="width:72px;height:72px;border-radius:50%;background:rgba(0,128,0,0.9);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 0 40px rgba(0,128,0,0.4)">▶</div>
+          <p style="color:var(--muted);font-size:14px">Click to watch trailer</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- RATINGS & REVIEWS -->
+    <div class="mt-8">
+      <div class="section-header">
+        <h3 class="section-title">Ratings & Reviews</h3>
+        <button class="btn btn-primary btn-sm" onclick="Modal.open('reviewModal')">✏ Write Review</button>
+      </div>
+
+      <div class="rating-section">
+        <div class="rating-overview">
+          <div class="big-rating">
+            <div class="score">4.5</div>
+            <div class="max">out of 5</div>
+            <div class="stars">★★★★½</div>
+            <div style="font-size:13px;color:var(--muted);margin-top:4px">1,247 ratings</div>
+          </div>
+          <div class="rating-bars">
+            <div class="rating-bar-row">5 ★ <div class="bar-track"><div class="bar-fill" data-width="62" style="width:0%"></div></div> 62%</div>
+            <div class="rating-bar-row">4 ★ <div class="bar-track"><div class="bar-fill" data-width="24" style="width:0%"></div></div> 24%</div>
+            <div class="rating-bar-row">3 ★ <div class="bar-track"><div class="bar-fill" data-width="9"  style="width:0%"></div></div>  9%</div>
+            <div class="rating-bar-row">2 ★ <div class="bar-track"><div class="bar-fill red" data-width="3" style="width:0%"></div></div>  3%</div>
+            <div class="rating-bar-row">1 ★ <div class="bar-track"><div class="bar-fill red" data-width="2" style="width:0%"></div></div>  2%</div>
+          </div>
+        </div>
+
+        <!-- Sample reviews -->
+        <div class="review-card">
+          <div class="review-header">
+            <div class="avatar">W</div>
+            <div>
+              <div class="review-author">Wanjiru K.</div>
+              <div class="review-date">March 12, 2024</div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <p class="review-text">Absolutely amazing! This is exactly the kind of Kenyan film we need more of. The acting is superb, the cinematography of Nairobi is breathtaking, and the story keeps you on the edge of your seat throughout. James Mwangi has delivered a masterpiece!</p>
+          <div class="review-actions">
+            <button class="reaction-btn">👍 <span class="count">42</span> Helpful</button>
+            <button class="reaction-btn">💬 Reply</button>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="avatar">O</div>
+            <div>
+              <div class="review-author">Otieno M.</div>
+              <div class="review-date">March 8, 2024</div>
+            </div>
+            <div class="review-stars">★★★★☆</div>
+          </div>
+          <p class="review-text">Great film overall. The first two acts are phenomenal but the third act felt a bit rushed. Still, a must-watch for anyone who loves Kenyan cinema. The lead actress delivers one of the best performances I've seen in a local production.</p>
+          <div class="review-actions">
+            <button class="reaction-btn">👍 <span class="count">28</span> Helpful</button>
+            <button class="reaction-btn">💬 Reply</button>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-header">
+            <div class="avatar">A</div>
+            <div>
+              <div class="review-author">Aisha N.</div>
+              <div class="review-date">February 28, 2024</div>
+            </div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+          <p class="review-text">Nairobi has never looked so cinematic! This movie shows the world what Kenya is capable of producing. The soundtrack, the costumes, the dialogue — everything is top notch. Proud to be Kenyan watching this!</p>
+          <div class="review-actions">
+            <button class="reaction-btn">👍 <span class="count">35</span> Helpful</button>
+            <button class="reaction-btn">💬 Reply</button>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:8px">
+          <button class="btn btn-ghost">Load more reviews</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- COMMENTS -->
+    <div class="mt-8 mb-6">
+      <div class="section-header">
+        <h3 class="section-title">Comments <span style="color:var(--muted);font-size:14px;font-family:var(--font-body);font-weight:400">(156)</span></h3>
+      </div>
+
+      <!-- Comment form -->
+      <form id="commentForm" data-movie-id="1" style="display:flex;gap:12px;margin-bottom:28px">
+        <div class="avatar" id="commentAvatar">?</div>
+        <div style="flex:1">
+          <textarea class="form-textarea" placeholder="Share your thoughts about this movie…" rows="2" style="min-height:60px"></textarea>
+          <div style="display:flex;justify-content:flex-end;margin-top:8px">
+            <button type="submit" class="btn btn-primary btn-sm">Post Comment</button>
+          </div>
+        </div>
+      </form>
+
+      <!-- Comment list -->
+      <div id="commentList">
+
+        <div class="comment-card">
+          <div class="avatar">K</div>
+          <div class="comment-body">
+            <div class="comment-header">
+              <span class="comment-author">Kamau D.</span>
+              <span class="comment-time">2 hours ago</span>
+            </div>
+            <p class="comment-text">Just finished watching this. I'm speechless. The ending hit different! 🔥🇰🇪</p>
+            <div class="review-actions" style="margin-top:8px">
+              <button class="reaction-btn">👍 <span class="count">12</span></button>
+              <button class="reaction-btn" onclick="this.closest('.comment-card').querySelector('.comment-replies').style.display='block'">💬 Reply</button>
+            </div>
+            <div class="comment-replies" style="display:none;margin-top:12px">
+              <form style="display:flex;gap:10px">
+                <div class="avatar" style="width:32px;height:32px;font-size:12px">?</div>
+                <div style="flex:1">
+                  <input class="form-input" placeholder="Write a reply…" style="padding:8px 12px;font-size:13px" />
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div class="comment-card">
+          <div class="avatar">F</div>
+          <div class="comment-body">
+            <div class="comment-header">
+              <span class="comment-author">Fatuma L.</span>
+              <span class="comment-time">5 hours ago</span>
+            </div>
+            <p class="comment-text">The scene at Westgate had me in tears. Such powerful storytelling. Kenya needs more films like this!</p>
+            <div class="review-actions" style="margin-top:8px">
+              <button class="reaction-btn">👍 <span class="count">8</span></button>
+              <button class="reaction-btn">💬 Reply</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="comment-card">
+          <div class="avatar">P</div>
+          <div class="comment-body">
+            <div class="comment-header">
+              <span class="comment-author">Peter O.</span>
+              <span class="comment-time">1 day ago</span>
+            </div>
+            <p class="comment-text">Downloaded it for my road trip to Nakuru. Watched it twice already on the way back. Absolute banger! 💯</p>
+            <div class="review-actions" style="margin-top:8px">
+              <button class="reaction-btn">👍 <span class="count">19</span></button>
+              <button class="reaction-btn">💬 Reply</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div style="text-align:center;margin-top:8px">
+        <button class="btn btn-ghost">Load more comments</button>
+      </div>
+    </div>
+
+    <!-- MORE LIKE THIS -->
+    <section class="section">
+      <div class="section-header">
+        <h3 class="section-title">More Like This</h3>
+        <a href="search.html?cat=local" class="section-link">See all →</a>
+      </div>
+      <div class="scroll-row">
+        <div class="movie-card" onclick="location.href='movie.html?id=2'">
+          <div class="movie-poster"><div class="movie-poster-placeholder">🌅</div><div class="movie-overlay"></div><div class="play-btn-overlay">▶</div></div>
+          <div class="movie-info"><div class="movie-title">Pwani Ya Damu</div><div class="movie-meta"><span>Thriller · 2024</span><span class="movie-rating">★ 4.2</span></div></div>
+        </div>
+        <div class="movie-card" onclick="location.href='movie.html?id=7'">
+          <div class="movie-poster"><div class="movie-poster-placeholder">🏙</div><div class="movie-overlay"></div><div class="play-btn-overlay">▶</div></div>
+          <div class="movie-info"><div class="movie-title">Kibera Stories</div><div class="movie-meta"><span>Drama · 2024</span><span class="movie-rating">★ 4.1</span></div></div>
+        </div>
+        <div class="movie-card" onclick="location.href='movie.html?id=17'">
+          <div class="movie-poster"><div class="movie-poster-placeholder">🌍</div><div class="movie-overlay"></div><div class="play-btn-overlay">▶</div></div>
+          <div class="movie-info"><div class="movie-title">Uhuru Boulevard</div><div class="movie-meta"><span>Drama · 2023</span><span class="movie-rating">★ 4.6</span></div></div>
+        </div>
+        <div class="movie-card" onclick="location.href='movie.html?id=13'">
+          <div class="movie-poster"><div class="movie-poster-placeholder">🔥</div><div class="movie-overlay"></div><div class="play-btn-overlay">▶</div></div>
+          <div class="movie-info"><div class="movie-title">Mombasa Heat</div><div class="movie-meta"><span>Action · 2024</span><span class="movie-rating">★ 4.0</span></div></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- TRAILER MODAL -->
+<div class="modal-overlay" id="trailerModal">
+  <div class="modal" style="max-width:700px;padding:20px">
+    <div class="modal-header">
+      <h3>Nairobi Nights — Official Trailer</h3>
+      <button class="modal-close" onclick="Modal.close('trailerModal')">✕</button>
+    </div>
+    <div class="video-container">
+      <!-- Replace VIDEO_ID with actual YouTube ID when available -->
+      <div style="width:100%;height:100%;background:#000;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px">
+        Trailer video would load here via YouTube API
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="reviewModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Write a Review</h3>
+      <button class="modal-close" onclick="Modal.close('reviewModal')">✕</button>
+    </div>
+    <form id="reviewForm" data-movie-id="1">
+      <div class="form-group">
+        <label class="form-label">Your Rating</label>
+        <div class="star-input" style="display:flex;gap:6px;font-size:32px;cursor:pointer">
+          <span class="star" style="color:#444">★</span>
+          <span class="star" style="color:#444">★</span>
+          <span class="star" style="color:#444">★</span>
+          <span class="star" style="color:#444">★</span>
+          <span class="star" style="color:#444">★</span>
+        </div>
+        <input type="hidden" id="ratingInput" value="0" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="reviewText">Your Review</label>
+        <textarea class="form-textarea" id="reviewText" placeholder="What did you think of this film? Share your honest opinion…" rows="5"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Submit Review</button>
+    </form>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="kenya-flag-strip"></div>
+  <div class="container">
+    <div class="footer-bottom" style="padding-top:24px">
+      <p>© 2024 SafariFlix. Made with ❤ in Kenya 🇰🇪</p>
+      <p><a href="index.html" style="color:var(--green)">← Back to Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // Watchlist toggle
+  const wBtn = document.getElementById('watchlistBtn');
+  let inList = false;
+  wBtn && wBtn.addEventListener('click', () => {
+    inList = !inList;
+    wBtn.textContent = inList ? '✓ In Watchlist' : '+ Watchlist';
+    wBtn.className = inList ? 'btn btn-primary' : 'btn btn-outline';
+    Toast.show(inList ? 'Added to watchlist!' : 'Removed from watchlist.', 'success');
+  });
+  // Set avatar initial
+  const user = Auth.user;
+  const av = document.getElementById('commentAvatar');
+  if (av && user) av.textContent = user.username?.[0]?.toUpperCase() || 'U';
+</script>
+</body>
+</html>

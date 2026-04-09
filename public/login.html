@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SafariFlix</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="kenya-bg"></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="safari">Safari</span><span class="flix">Flix</span><span class="flag-dot"></span></a>
+    <div class="nav-actions">
+      <a href="register.html" class="btn btn-primary btn-sm">Create Account</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Decorative strip -->
+<div style="position:fixed;top:var(--nav-h);left:0;right:0;height:3px;background:linear-gradient(to right,#000,#cc0000,#fff,#008000,#fff,#cc0000,#000);z-index:999"></div>
+
+<div class="auth-container">
+  <div style="width:100%;max-width:440px">
+
+    <!-- Logo -->
+    <div style="text-align:center;margin-bottom:32px">
+      <div class="logo" style="justify-content:center;font-size:36px;margin-bottom:8px">
+        <span class="safari">Safari</span><span class="flix">Flix</span>
+      </div>
+      <p style="color:var(--muted);font-size:14px">Your home for Kenyan cinema 🇰🇪</p>
+    </div>
+
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="subtitle">Sign in to your SafariFlix account</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">Email Address</label>
+          <input class="form-input" type="email" id="loginEmail" placeholder="you@example.com" required autocomplete="email" />
+        </div>
+        <div class="form-group" style="position:relative">
+          <label class="form-label" for="loginPassword">Password</label>
+          <input class="form-input" type="password" id="loginPassword" placeholder="Your password" required autocomplete="current-password" />
+          <button type="button" id="togglePw" style="position:absolute;right:14px;bottom:12px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px">👁</button>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-bottom:20px">
+          <a href="#" style="font-size:13px;color:var(--green)">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:13px">Sign In</button>
+      </form>
+
+      <div class="auth-divider">or continue with</div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button class="btn btn-outline" style="justify-content:center">
+          <span>G</span> Google
+        </button>
+        <button class="btn btn-outline" style="justify-content:center">
+          <span>f</span> Facebook
+        </button>
+      </div>
+
+      <p class="auth-footer">
+        Don't have an account? <a href="register.html">Sign up free</a>
+      </p>
+    </div>
+
+    <!-- Trust badges -->
+    <div style="display:flex;gap:20px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+      <span style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px">🔒 Secure login</span>
+      <span style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px">🇰🇪 100% Kenyan</span>
+      <span style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px">🎬 Free to use</span>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  // Toggle password visibility
+  document.getElementById('togglePw')?.addEventListener('click', () => {
+    const pw = document.getElementById('loginPassword');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+  });
+  // Redirect if already logged in
+  if (Auth.isLoggedIn()) window.location.href = 'index.html';
+</script>
+</body>
+</html>

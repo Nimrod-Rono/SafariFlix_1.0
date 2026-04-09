@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Movie — SafariFlix</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="kenya-bg"></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="safari">Safari</span><span class="flix">Flix</span><span class="flag-dot"></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html?cat=all">Browse</a></li>
+      <li><a href="upload.html" class="active">Upload</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a>
+  <a href="search.html?cat=all">📽 Browse</a>
+  <a href="profile.html">👤 Profile</a>
+</div>
+
+<main style="margin-top:var(--nav-h);padding:48px 0 80px">
+  <div class="container" style="max-width:820px">
+
+    <!-- Header -->
+    <div style="margin-bottom:36px">
+      <nav style="font-size:13px;color:var(--muted);margin-bottom:16px">
+        <a href="index.html" style="color:var(--muted)">Home</a>
+        <span style="margin:0 8px;color:var(--border)">›</span>
+        <span style="color:var(--text)">Upload Movie</span>
+      </nav>
+      <h1 style="font-family:var(--font-display);font-size:42px;color:var(--white);margin-bottom:8px">Share Your Film</h1>
+      <p style="color:var(--muted);font-size:15px">Upload your movie to SafariFlix and share it with thousands of Kenyan cinema fans.</p>
+    </div>
+
+    <!-- Upload Type Tabs -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:32px">
+      <button class="upload-type-btn active" data-type="file" style="background:rgba(0,128,0,0.15);border:2px solid var(--green);border-radius:var(--radius-lg);padding:20px;text-align:center;cursor:pointer;transition:var(--transition)">
+        <div style="font-size:32px;margin-bottom:8px">📁</div>
+        <div style="font-family:var(--font-ui);font-weight:700;color:var(--white);font-size:15px">Upload File</div>
+        <div style="font-size:13px;color:var(--muted)">MP4, MKV, AVI, MOV</div>
+      </button>
+      <button class="upload-type-btn" data-type="youtube" style="background:var(--card);border:2px solid var(--border);border-radius:var(--radius-lg);padding:20px;text-align:center;cursor:pointer;transition:var(--transition)">
+        <div style="font-size:32px;margin-bottom:8px">▶</div>
+        <div style="font-family:var(--font-ui);font-weight:700;color:var(--white);font-size:15px">YouTube Link</div>
+        <div style="font-size:13px;color:var(--muted)">Paste a YouTube URL</div>
+      </button>
+    </div>
+
+    <!-- File Upload Zone -->
+    <div id="fileSection">
+      <div class="upload-zone" id="uploadZone">
+        <input type="file" id="fileInput" accept="video/*" style="display:none" />
+        <div class="upload-icon">🎬</div>
+        <h3>Drop your video here</h3>
+        <p>Supports MP4, MKV, AVI, MOV — Max size: 2GB</p>
+        <div style="margin-top:16px">
+          <button class="btn btn-outline" type="button">Browse Files</button>
+        </div>
+      </div>
+
+      <!-- Upload Progress (hidden by default) -->
+      <div id="uploadProgress" style="display:none">
+        <div class="upload-progress">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <span id="uploadFileName" style="font-family:var(--font-ui);font-weight:600;font-size:14px">movie.mp4</span>
+            <span id="uploadPercent" style="font-size:13px;color:var(--green)">0%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+          <div style="font-size:12px;color:var(--muted)" id="uploadStatus">Uploading…</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- YouTube Link Section -->
+    <div id="youtubeSection" style="display:none;margin-bottom:24px">
+      <div class="form-group">
+        <label class="form-label">YouTube URL</label>
+        <div style="display:flex;gap:10px">
+          <input class="form-input" type="url" id="ytUrl" placeholder="https://www.youtube.com/watch?v=…" style="flex:1" />
+          <button class="btn btn-outline" id="fetchYtBtn">Fetch Details</button>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:6px">We'll embed the video from YouTube. Make sure the video is public.</p>
+      </div>
+      <div id="ytPreview" style="display:none;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;gap:14px;align-items:center">
+        <div style="width:80px;height:60px;background:#111;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:24px">▶</div>
+        <div>
+          <div style="font-family:var(--font-ui);font-weight:700" id="ytTitle">Video Title</div>
+          <div style="font-size:13px;color:var(--muted)" id="ytChannel">Channel Name</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Movie Details Form -->
+    <div id="movieDetailsForm" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;margin-top:24px">
+      <h3 style="font-size:18px;margin-bottom:20px;color:var(--white)">Movie Details</h3>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label" for="movieTitle">Movie Title *</label>
+          <input class="form-input" type="text" id="movieTitle" placeholder="Enter the movie title" required />
+        </div>
+
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label" for="movieDesc">Description *</label>
+          <textarea class="form-textarea" id="movieDesc" rows="4" placeholder="Tell viewers what this movie is about…"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="movieCategory">Category *</label>
+          <select class="form-select" id="movieCategory">
+            <option value="">Select category…</option>
+            <option value="local">Local Movies</option>
+            <option value="swahili">Swahili Movies</option>
+            <option value="kikuyu">Kikuyu Movies</option>
+            <option value="luo">Luo Movies</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="movieGenre">Genre</label>
+          <select class="form-select" id="movieGenre">
+            <option value="">Select genre…</option>
+            <option>Drama</option>
+            <option>Comedy</option>
+            <option>Action</option>
+            <option>Thriller</option>
+            <option>Romance</option>
+            <option>Horror</option>
+            <option>Adventure</option>
+            <option>Historical</option>
+            <option>Musical</option>
+            <option>Documentary</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="movieYear">Release Year</label>
+          <input class="form-input" type="number" id="movieYear" placeholder="2024" min="1980" max="2025" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="movieLanguage">Language</label>
+          <select class="form-select" id="movieLanguage">
+            <option value="">Select language…</option>
+            <option>Swahili</option>
+            <option>English</option>
+            <option>Kikuyu</option>
+            <option>Luo</option>
+            <option>Kamba</option>
+            <option>Luhya</option>
+            <option>Mixed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="movieDirector">Director</label>
+          <input class="form-input" type="text" id="movieDirector" placeholder="Director's name" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="movieDuration">Duration (minutes)</label>
+          <input class="form-input" type="number" id="movieDuration" placeholder="e.g. 112" min="1" max="300" />
+        </div>
+
+        <!-- Poster Upload -->
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label">Movie Poster</label>
+          <div style="display:flex;gap:16px;align-items:flex-start">
+            <div id="posterPreview" style="width:100px;height:150px;background:var(--card2);border:1px dashed var(--border);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;cursor:pointer;transition:var(--transition)" onclick="document.getElementById('posterInput').click()">
+              🖼
+            </div>
+            <div>
+              <input type="file" id="posterInput" accept="image/*" style="display:none" />
+              <button class="btn btn-outline" type="button" onclick="document.getElementById('posterInput').click()">Upload Poster Image</button>
+              <p style="font-size:12px;color:var(--muted);margin-top:8px">JPG, PNG, WebP — Recommended: 400×600px (2:3 ratio)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags -->
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label">Tags</label>
+          <input class="form-input" type="text" id="movieTags" placeholder="nairobi, thriller, 2024 (comma separated)" />
+        </div>
+
+        <!-- Visibility -->
+        <div class="form-group" style="grid-column:1/-1">
+          <label class="form-label">Visibility</label>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;transition:var(--transition)">
+              <input type="radio" name="visibility" value="public" checked style="accent-color:var(--green)" />
+              <span style="font-family:var(--font-ui);font-weight:600;font-size:14px">🌍 Public</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;transition:var(--transition)">
+              <input type="radio" name="visibility" value="private" style="accent-color:var(--green)" />
+              <span style="font-family:var(--font-ui);font-weight:600;font-size:14px">🔒 Private</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 16px;transition:var(--transition)">
+              <input type="radio" name="visibility" value="unlisted" style="accent-color:var(--green)" />
+              <span style="font-family:var(--font-ui);font-weight:600;font-size:14px">🔗 Unlisted</span>
+            </label>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- Submit -->
+      <div style="display:flex;gap:12px;justify-content:flex-end">
+        <button class="btn btn-ghost" type="button" onclick="history.back()">Cancel</button>
+        <button class="btn btn-primary btn-lg" id="submitUploadBtn" type="button">⬆ Upload Movie</button>
+      </div>
+    </div>
+
+    <!-- Guidelines -->
+    <div style="background:rgba(0,128,0,0.07);border:1px solid rgba(0,128,0,0.2);border-radius:var(--radius-lg);padding:20px;margin-top:24px">
+      <h4 style="font-family:var(--font-ui);font-size:15px;color:var(--green-l);margin-bottom:10px">📋 Upload Guidelines</h4>
+      <div style="font-size:13px;color:rgba(232,232,232,0.7);line-height:2;columns:2;column-gap:24px">
+        <p>✓ Content must be original or properly licensed</p>
+        <p>✓ No pirated or copyrighted content</p>
+        <p>✓ Must be related to Kenyan/East African cinema</p>
+        <p>✓ Appropriate content rating required</p>
+        <p>✓ Clear, accurate title and description</p>
+        <p>✓ High quality poster image encouraged</p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="kenya-flag-strip"></div>
+  <div class="container">
+    <div class="footer-bottom" style="padding-top:24px">
+      <p>© 2024 SafariFlix. Made with ❤ in Kenya 🇰🇪</p>
+      <p><a href="index.html" style="color:var(--green)">← Back to Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // Upload type toggle
+  document.querySelectorAll('.upload-type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.upload-type-btn').forEach(b => {
+        b.style.background = 'var(--card)';
+        b.style.borderColor = 'var(--border)';
+      });
+      btn.style.background = 'rgba(0,128,0,0.15)';
+      btn.style.borderColor = 'var(--green)';
+      const type = btn.dataset.type;
+      document.getElementById('fileSection').style.display    = type === 'file'    ? 'block' : 'none';
+      document.getElementById('youtubeSection').style.display = type === 'youtube' ? 'block' : 'none';
+    });
+  });
+
+  // Poster preview
+  document.getElementById('posterInput')?.addEventListener('change', function() {
+    if (this.files[0]) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('posterPreview').innerHTML = `<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius)" />`;
+      };
+      reader.readAsDataURL(this.files[0]);
+    }
+  });
+
+  // YouTube fetch mock
+  document.getElementById('fetchYtBtn')?.addEventListener('click', () => {
+    const url = document.getElementById('ytUrl')?.value;
+    if (!url) { Toast.show('Please enter a YouTube URL.', 'warning'); return; }
+    const preview = document.getElementById('ytPreview');
+    document.getElementById('ytTitle').textContent = 'Video fetched successfully';
+    document.getElementById('ytChannel').textContent = 'YouTube · Auto-filled from URL';
+    preview.style.display = 'flex';
+    Toast.show('YouTube video linked!', 'success');
+  });
+
+  // Submit upload
+  document.getElementById('submitUploadBtn')?.addEventListener('click', () => {
+    if (!Auth.isLoggedIn()) {
+      Toast.show('Please sign in to upload movies.', 'warning');
+      setTimeout(() => window.location.href = 'login.html', 1200);
+      return;
+    }
+    const title = document.getElementById('movieTitle')?.value?.trim();
+    const cat   = document.getElementById('movieCategory')?.value;
+    if (!title) { Toast.show('Please enter a movie title.', 'warning'); return; }
+    if (!cat)   { Toast.show('Please select a category.', 'warning'); return; }
+
+    // Simulate upload
+    const btn = document.getElementById('submitUploadBtn');
+    btn.disabled = true;
+    btn.textContent = 'Uploading…';
+    const progress = document.getElementById('uploadProgress');
+    const fill = document.getElementById('progressFill');
+    const percent = document.getElementById('uploadPercent');
+    const status = document.getElementById('uploadStatus');
+    progress.style.display = 'block';
+    let p = 0;
+    const interval = setInterval(() => {
+      p += Math.random() * 12;
+      if (p >= 100) {
+        p = 100;
+        clearInterval(interval);
+        fill.style.width = '100%';
+        percent.textContent = '100%';
+        status.textContent = '✓ Upload complete!';
+        status.style.color = 'var(--green)';
+        Toast.show(`"${title}" uploaded successfully! 🎬`, 'success');
+        btn.textContent = '✓ Uploaded!';
+        setTimeout(() => window.location.href = `movie.html?id=new`, 1500);
+      } else {
+        fill.style.width = p + '%';
+        percent.textContent = Math.round(p) + '%';
+      }
+    }, 200);
+  });
+</script>
+</body>
+</html>

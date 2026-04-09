@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile — SafariFlix</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="kenya-bg"></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="safari">Safari</span><span class="flix">Flix</span><span class="flag-dot"></span></a>
+    <div class="nav-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Search movies…" />
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="search.html?cat=all">Browse All</a></li>
+      <li><a href="upload.html">Upload</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a>
+  <a href="search.html?cat=all">📽 All Movies</a>
+  <a href="upload.html">⬆ Upload</a>
+</div>
+
+<!-- PROFILE HEADER -->
+<div class="profile-header-bg">
+  <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,60,0,0.3),rgba(0,0,0,0.5),rgba(60,0,0,0.2))"></div>
+  <div class="stripe-green"></div>
+</div>
+
+<div class="profile-info-bar">
+  <div class="container">
+    <div class="profile-avatar-wrap">
+      <div class="profile-avatar" id="profileAvatarEl">J</div>
+    </div>
+    <div class="profile-details">
+      <div class="profile-name" id="profileNameEl">James Mwangi</div>
+      <div class="profile-handle" id="profileHandleEl">@jmwangi · Member since Jan 2024</div>
+      <div class="profile-stats">
+        <div class="profile-stat"><div class="n">24</div><div class="l">Movies</div></div>
+        <div class="profile-stat"><div class="n" data-followers="1" id="followerCount">3.2K</div><div class="l">Followers</div></div>
+        <div class="profile-stat"><div class="n">410</div><div class="l">Following</div></div>
+        <div class="profile-stat"><div class="n">12.4K</div><div class="l">Total Views</div></div>
+        <div class="profile-stat"><div class="n">4.4</div><div class="l">Avg Rating</div></div>
+      </div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:10px;align-items:flex-start;padding-top:44px" id="profileActions">
+      <button class="btn btn-primary follow-btn" data-user-id="1" data-following="false">Follow</button>
+      <button class="btn btn-ghost btn-sm">⬆ Share</button>
+      <button class="btn btn-ghost btn-sm" id="editProfileBtn" style="display:none">✏ Edit</button>
+    </div>
+  </div>
+
+  <!-- Bio -->
+  <div class="container" style="margin-top:16px;transform:none">
+    <p style="font-size:14px;color:rgba(232,232,232,0.75);max-width:600px" id="profileBio">
+      Kenyan filmmaker based in Nairobi. I create stories that reflect authentic African experiences. Director of Nairobi Nights, Kibera Stories. Let's tell Africa's story together. 🎬🇰🇪
+    </p>
+  </div>
+
+  <!-- Tabs -->
+  <div class="container">
+    <div class="profile-tabs">
+      <div class="profile-tab active" data-tab="movies">🎬 Movies (24)</div>
+      <div class="profile-tab" data-tab="activity">📊 Activity</div>
+      <div class="profile-tab" data-tab="reviews">⭐ Reviews (47)</div>
+      <div class="profile-tab" data-tab="followers">👥 Followers (3.2K)</div>
+      <div class="profile-tab" data-tab="following">➕ Following (410)</div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB PANELS -->
+<div class="container" style="padding-top:32px;padding-bottom:60px">
+
+  <!-- Movies Panel -->
+  <div id="panel-movies" class="profile-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+      <div class="form-label" style="margin:0">All Uploads</div>
+      <a href="upload.html" class="btn btn-primary btn-sm" id="uploadNewBtn" style="display:none">+ Upload New</a>
+      <select class="form-select" style="width:auto;padding:6px 12px;font-size:13px">
+        <option>Newest First</option>
+        <option>Most Viewed</option>
+        <option>Top Rated</option>
+      </select>
+    </div>
+    <div class="movie-grid">
+      <div class="movie-card" onclick="location.href='movie.html?id=1'">
+        <div class="movie-poster"><div class="movie-poster-placeholder">🎬</div><span class="movie-badge green">★ 4.5</span><div class="movie-overlay"></div><div class="play-btn-overlay">▶</div></div>
+        <div class="movie-info"><div class="movie-title">Nairobi Nights</div><div class="movie-meta"><span>Drama · 2024</span><span class="movie-rating">★ 4.5</span></div></div>
+      </div>
+      <div class="movie-card" onclick="location.href='movie.html?id=7'">
+        <div class="movie-poster"><div class="movie-poster-placeholder">🏙</div><div class="movie-overlay"></div><div class="play-btn-overlay">▶</div></div>
+        <div class="movie-info"><div class="movie-title">Kibera Stories</div><div class="movie-meta"><span>Drama · 2024</span><span class="movie-rating">★ 4.1</span></div></div>
+      </div>
+      <div class="movie-card" onclick="location.href='movie.html?id=17'">
+        <div class="movie-poster"><div class="movie-poster-placeholder">🌍</div><div class="movie-overlay"></div><div class="play-btn-overlay">▶</div></div>
+        <div class="movie-info"><div class="movie-title">Uhuru Boulevard</div><div class="movie-meta"><span>Drama · 2023</span><span class="movie-rating">★ 4.6</span></div></div>
+      </div>
+      <div class="movie-card" onclick="location.href='movie.html?id=5'">
+        <div class="movie-poster"><div class="movie-poster-placeholder">🦁</div><div class="movie-overlay"></div><div class="play-btn-overlay">▶</div></div>
+        <div class="movie-info"><div class="movie-title">Simba wa Mara</div><div class="movie-meta"><span>Action · 2023</span><span class="movie-rating">★ 4.0</span></div></div>
+      </div>
+      <div class="movie-card" onclick="location.href='movie.html?id=14'">
+        <div class="movie-poster"><div class="movie-poster-placeholder">🎭</div><div class="movie-overlay"></div><div class="play-btn-overlay">▶</div></div>
+        <div class="movie-info"><div class="movie-title">Mama Kenya</div><div class="movie-meta"><span>Drama · 2023</span><span class="movie-rating">★ 4.8</span></div></div>
+      </div>
+      <div class="movie-card" onclick="location.href='movie.html?id=15'">
+        <div class="movie-poster"><div class="movie-poster-placeholder">👑</div><div class="movie-overlay"></div><div class="play-btn-overlay">▶</div></div>
+        <div class="movie-info"><div class="movie-title">The Mau Mau</div><div class="movie-meta"><span>Historical · 2022</span><span class="movie-rating">★ 4.9</span></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:24px">
+      <button class="btn btn-ghost">Load More Movies</button>
+    </div>
+  </div>
+
+  <!-- Activity Panel -->
+  <div id="panel-activity" class="profile-panel" style="display:none">
+    <div style="max-width:640px">
+      <div class="activity-item">
+        <div class="activity-icon green">⬆</div>
+        <div class="activity-content">
+          <strong>James Mwangi</strong> uploaded <a href="movie.html?id=1">Nairobi Nights</a>
+          <div class="activity-time">2 hours ago</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon gold">★</div>
+        <div class="activity-content">
+          <strong>James Mwangi</strong> reviewed <a href="movie.html?id=3">Kirinyaga</a> — 5 stars
+          <div class="activity-time">1 day ago</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon green">👥</div>
+        <div class="activity-content">
+          <strong>James Mwangi</strong> started following <a href="profile.html">@wanjiku_films</a>
+          <div class="activity-time">2 days ago</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon red">💬</div>
+        <div class="activity-content">
+          <strong>James Mwangi</strong> commented on <a href="movie.html?id=4">Nam Lolwe</a>: "Beautiful cinematography! The lake scenes are stunning."
+          <div class="activity-time">3 days ago</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon gold">★</div>
+        <div class="activity-content">
+          <strong>James Mwangi</strong> reviewed <a href="movie.html?id=16">Zanzibar Roses</a> — 4 stars
+          <div class="activity-time">5 days ago</div>
+        </div>
+      </div>
+      <div class="activity-item">
+        <div class="activity-icon green">⬆</div>
+        <div class="activity-content">
+          <strong>James Mwangi</strong> uploaded <a href="movie.html?id=7">Kibera Stories</a>
+          <div class="activity-time">1 week ago</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reviews Panel -->
+  <div id="panel-reviews" class="profile-panel" style="display:none">
+    <div class="review-card">
+      <div class="review-header">
+        <div class="avatar">J</div>
+        <div><div class="review-author">James Mwangi</div><div class="review-date">on <a href="movie.html?id=3" style="color:var(--green)">Kirinyaga</a> · March 10, 2024</div></div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">A visually stunning piece of cinema. The mountain photography alone is worth watching for. A true celebration of Kikuyu culture and heritage.</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="avatar">J</div>
+        <div><div class="review-author">James Mwangi</div><div class="review-date">on <a href="movie.html?id=16" style="color:var(--green)">Zanzibar Roses</a> · March 2, 2024</div></div>
+        <div class="review-stars">★★★★☆</div>
+      </div>
+      <p class="review-text">Beautiful love story with gorgeous Zanzibar backdrop. The chemistry between the leads is undeniable. Could have used a stronger third act.</p>
+    </div>
+    <div class="review-card">
+      <div class="review-header">
+        <div class="avatar">J</div>
+        <div><div class="review-author">James Mwangi</div><div class="review-date">on <a href="movie.html?id=4" style="color:var(--green)">Nam Lolwe</a> · Feb 14, 2024</div></div>
+        <div class="review-stars">★★★★★</div>
+      </div>
+      <p class="review-text">The most authentic portrayal of Luo culture I've seen on screen. A moving story of family, tradition, and love on the shores of Lake Victoria.</p>
+    </div>
+  </div>
+
+  <!-- Followers Panel -->
+  <div id="panel-followers" class="profile-panel" style="display:none">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;align-items:center;gap:14px">
+        <div class="avatar" style="width:48px;height:48px;font-size:18px">W</div>
+        <div style="flex:1">
+          <div style="font-family:var(--font-ui);font-weight:700">Wanjiku Films</div>
+          <div style="font-size:13px;color:var(--muted)">@wanjiku_films · 18 movies</div>
+        </div>
+        <button class="btn btn-outline btn-sm follow-btn" data-user-id="2" data-following="false">Follow</button>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;align-items:center;gap:14px">
+        <div class="avatar" style="width:48px;height:48px;font-size:18px;background:linear-gradient(135deg,#800000,#000)">A</div>
+        <div style="flex:1">
+          <div style="font-family:var(--font-ui);font-weight:700">Amina Productions</div>
+          <div style="font-size:13px;color:var(--muted)">@amina_prod · 31 movies</div>
+        </div>
+        <button class="btn btn-primary btn-sm follow-btn" data-user-id="3" data-following="true">Following</button>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;align-items:center;gap:14px">
+        <div class="avatar" style="width:48px;height:48px;font-size:18px;background:linear-gradient(135deg,#003380,#000)">O</div>
+        <div style="flex:1">
+          <div style="font-family:var(--font-ui);font-weight:700">Otieno Filmworks</div>
+          <div style="font-size:13px;color:var(--muted)">@otieno_fw · 9 movies</div>
+        </div>
+        <button class="btn btn-outline btn-sm follow-btn" data-user-id="4" data-following="false">Follow</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Following Panel -->
+  <div id="panel-following" class="profile-panel" style="display:none">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;align-items:center;gap:14px">
+        <div class="avatar" style="width:48px;height:48px;font-size:18px;background:linear-gradient(135deg,#800000,#000)">A</div>
+        <div style="flex:1">
+          <div style="font-family:var(--font-ui);font-weight:700">Amina Productions</div>
+          <div style="font-size:13px;color:var(--muted)">@amina_prod · 31 movies</div>
+        </div>
+        <button class="btn btn-primary btn-sm follow-btn" data-user-id="3" data-following="true">Following</button>
+      </div>
+      <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:16px;display:flex;align-items:center;gap:14px">
+        <div class="avatar" style="width:48px;height:48px;font-size:18px;background:linear-gradient(135deg,#004d00,#000)">K</div>
+        <div style="flex:1">
+          <div style="font-family:var(--font-ui);font-weight:700">Kevo254 Studios</div>
+          <div style="font-size:13px;color:var(--muted)">@kevo254 · 5 movies</div>
+        </div>
+        <button class="btn btn-primary btn-sm follow-btn" data-user-id="5" data-following="true">Following</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer class="footer">
+  <div class="kenya-flag-strip"></div>
+  <div class="container">
+    <div class="footer-bottom" style="padding-top:24px">
+      <p>© 2024 SafariFlix. Made with ❤ in Kenya 🇰🇪</p>
+      <p><a href="index.html" style="color:var(--green)">← Back to Home</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // If viewing own profile, show edit button + upload button
+  const user = Auth.user;
+  if (user) {
+    const params = new URLSearchParams(window.location.search);
+    const uid = params.get('id');
+    if (!uid || uid === user._id || uid === user.id) {
+      document.getElementById('editProfileBtn').style.display = 'inline-flex';
+      document.getElementById('uploadNewBtn').style.display = 'inline-flex';
+      document.querySelector('.follow-btn')?.remove();
+      // Update profile to show own data
+      const nameEl = document.getElementById('profileNameEl');
+      const handleEl = document.getElementById('profileHandleEl');
+      const avatarEl = document.getElementById('profileAvatarEl');
+      if (nameEl && user.username) nameEl.textContent = user.username;
+      if (handleEl && user.email) handleEl.textContent = `@${user.username} · ${user.email}`;
+      if (avatarEl && user.username) avatarEl.textContent = user.username[0].toUpperCase();
+    }
+  }
+</script>
+</body>
+</html>
